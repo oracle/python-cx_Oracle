@@ -3,7 +3,6 @@ Setup script for cx_Oracle.
 """
 
 import os
-import pkg_resources
 import setuptools
 import sys
 
@@ -13,7 +12,9 @@ if sys.version_info[:2] < (3, 6):
             "For python 2, use 'pip install cx_Oracle==7.3'")
 
 # check minimum supported version of setuptools
-pkg_resources.require("setuptools>=40.6.0")
+from packaging.version import parse as parse_version
+if parse_version(setuptools.__version__) < parse_version("40.6.0"):
+    raise RuntimeError("setuptools>=40.6.0 is required")
 
 # define build constants
 BUILD_VERSION = "8.3.0"
